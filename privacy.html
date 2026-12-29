@@ -1,37 +1,188 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Конфиденциальность · TG Календарик</title>
+<title data-copy="title">Privacy Policy · TG Kalendarik</title>
 <link rel="icon" href="TGK-avatar.png">
 <link rel="stylesheet" href="site.css">
+<style>
+html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+:lang(zh-Hans) h1{letter-spacing:0;line-height:1.2}
+.tgk-language{
+  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  z-index:5;display:inline-flex;align-items:center;color:#173a51;background:#fff;
+  border:1px solid #b6ccdc;border-radius:999px;box-shadow:0 4px 20px #00172933;
+}
+.tgk-language[hidden]{display:none}
+.tgk-language svg{position:absolute;left:14px;color:#006798;pointer-events:none}
+.tgk-language::after{
+  position:absolute;right:17px;width:7px;height:7px;content:"";border-right:2px solid;
+  border-top:2px solid;transform:translateY(2px) rotate(-45deg);pointer-events:none
+}
+.tgk-language select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;padding:9px 36px 9px 41px;
+  min-height:44px;background:transparent;color:inherit;border:0;border-radius:inherit;
+  font:600 16px/1.35 system-ui,sans-serif
+}
+.tgk-language:hover{background:#edf7ff}
+.tgk-language select:focus-visible{outline:3px solid #0080be;outline-offset:3px}
+.tgk-language option{background:white;color:#173a51}
+@media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
+</style>
 </head>
 <body>
-<header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt="">TG Календарик</a><small>top_kalendarik</small></header>
+<header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt=""><span data-copy="name">TG Kalendarik</span></a><small>top_kalendarik</small></header>
 <main>
-<em>top_kalendarik · 29 декабря 2026</em>
-<h1>Политика конфиденциальности</h1>
-<h2>Что получает бот</h2>
-<p>Для ведения календаря и обработки заявок TG Календарик использует идентификаторы Telegram, имя, профиль и статус доступа. Из присланных сообщений, изображений, голосовых записей и файлов бот составляет черновики событий. В них могут быть даты, описание, адрес и часовой пояс. Проверьте черновик перед сохранением.</p>
-<h2>Google Calendar</h2>
-<p>При разовом сохранении по ссылке данные события передаются Google, когда вы открываете ссылку. Не пересылайте её.</p>
-<p>При подключении через <code>/google</code> бот получает идентификатор аккаунта Google и адрес электронной почты, чтобы связать выбранный аккаунт с вашим профилем Telegram. Бот проверяет, подтвердил ли Google адрес. Администратор видит в заявке профиль Telegram и адрес Google. Если адрес есть в списке предодобренных, после проверки адреса и возврата в тот же личный чат бот может одобрить привязку автоматически. Остальные заявки проверяет администратор.</p>
-<p>Доступ на чтение списка календарей нужен, чтобы запросить идентификатор, часовой пояс и права записи для основного календаря. Для новых подключений бот запрашивает право просматривать, создавать, изменять и удалять события в календарях, которыми вы владеете. В основном календаре бот сохраняет подтверждённые события и по вашей команде обновляет связанные записи. Перед обновлением он сверяет идентификатор и версию события, чтобы избежать дубликатов и перезаписи независимых изменений.</p>
-<p>В базе на компьютере оператора сохраняются сведения о подключении, данные связанных событий, их идентификаторы, версии и результаты синхронизации. Прежние подключения с более широкими правами могут сохранять синхронизацию и импортированные записи до отключения. Выданные ранее разрешения Google могут действовать до их отзыва.</p>
-<h2>Как передаются и защищаются данные</h2>
-<p>Telegram передаёт боту ваши сообщения и доставляет ответы, в том числе сведения о событиях и статусе подключения. Google выполняет вход и операции с календарём. Если вы предоставили другим людям доступ к календарю, они могут видеть события согласно вашим настройкам в Google.</p>
-<p>После согласия Google открывает по HTTPS страницу возврата на сайте проекта, размещённом на GitHub Pages. В адресе запроса к хостингу передаются одноразовый код и служебные параметры входа. Страница убирает параметры из адресной строки и передаёт ответ в Google Apps Script, где он временно кэшируется на срок до трёх минут. В Telegram возвращается одноразовое подтверждение для сопоставления с заявкой. Для обмена кода на токены бот использует дополнительную проверку PKCE. Ключ клиента, секрет проверки и токены доступа не публикуются на сайте.</p>
-<p>Бот обращается к Google по HTTPS и хранит токены в системном хранилище секретов на компьютере оператора. Вход в панель администратора ограничен. Не отправляйте пароли, коды и ссылки входа в поддержку.</p>
-<h2 id="ai">Локальная обработка и искусственный интеллект</h2>
-<p>Распознавание и редактирование событий с помощью ИИ выполняются на компьютере оператора. Модель может обрабатывать присланный текст, изображение или выбранную для правки запись, включая сведения из ранее синхронизированного события. Бот не отправляет эти данные внешним сервисам ИИ или поставщикам моделей и не использует их для обучения моделей общего назначения.</p>
-<h2 id="limited-use">Использование данных Google</h2>
-<p>Мы используем полученные через API Google Workspace данные и производные сведения только для работы календаря в соответствии с <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, включая требования Limited Use. Мы не продаём эти данные и не используем их для рекламы или обучения моделей общего назначения.</p>
+<em data-copy="date">top_kalendarik · December 29, 2026</em>
+<h1 data-copy="privacy">Privacy Policy</h1>
+<h2 data-copy="received">What the bot receives</h2>
+<p data-copy="telegram">TG Kalendarik uses your Telegram identifiers, name, profile and access status to manage your calendar and process access requests. The bot drafts events from the messages, images, voice recordings and files you send. Drafts may include dates, a description, an address and a time zone. Review each draft before saving. The bot saves your language preference in your profile. This website remembers your language in your browser when local storage is available.</p>
+<h2 data-copy="google">Google Calendar</h2>
+<p data-copy="once">If you use a link to save an event once, opening the link sends the event details to Google. Do not forward the link.</p>
+<p data-copy="link">When you connect via <code>/google</code>, the bot receives your Google Account ID and email address to link the selected account to your Telegram profile. It checks whether Google has verified the address. The administrator sees your Telegram profile and Google email address in the request. If your email address is on the preapproved list, the bot may approve the link automatically after it verifies the address and you return to the same private chat. An administrator reviews other requests.</p>
+<p data-copy="permissions">The bot needs read-only access to your calendar list to request your primary calendar’s ID, time zone and write permissions. For new connections, it requests permission to view, create, edit and delete events only on calendars you own. It saves confirmed events to your primary calendar and updates linked events at your request. Before each update, it checks the event ID and version to avoid creating duplicates or overwriting changes made elsewhere.</p>
+<p data-copy="records">A database on the operator’s computer stores connection details, linked event data, event IDs, versions and sync results. Older connections with broader permissions may continue to sync and retain imported events until you disconnect them. Previous Google permissions may remain in effect until revoked.</p>
+<h2 data-copy="transfer">How we transfer and protect data</h2>
+<p data-copy="sharing">Telegram sends your messages to the bot and delivers its replies, including event details and connection status. Google handles sign-in and calendar operations. People you’ve shared your calendar with may see events according to your Google sharing settings.</p>
+<p data-copy="oauth">After you grant access, Google opens a return page over HTTPS on the project website hosted by GitHub Pages. The request URL sent to the hosting service includes a one-time code and sign-in parameters. The page removes the parameters from the address bar and forwards the response to Google Apps Script, which caches it for up to three minutes. A one-time confirmation is sent back to Telegram to match the response to your request. The bot uses PKCE as an additional check when exchanging the code for tokens. The website does not publish the client secret, PKCE verifier or access tokens.</p>
+<p data-copy="security">The bot communicates with Google over HTTPS and stores tokens in the system credential store on the operator’s computer. Access to the admin panel is restricted. Never send passwords, codes or sign-in links to support.</p>
+<h2 id="ai" data-copy="ai">Local processing and artificial intelligence</h2>
+<p data-copy="processing">The AI that identifies and edits events runs on the operator’s computer. The model may process the text or image you send or the entry you select for editing, including details from a previously synced event. The bot does not send this data to external AI services or model providers or use it to train general-purpose models.</p>
+<h2 id="limited-use" data-copy="use">Use of Google data</h2>
+<p data-copy="policy">We use Google Workspace API data and the information derived from it only to provide calendar features. We never sell this data or use it for advertising. See the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
 <p lang="en">Our use and transfer of raw and derived data received through Google Workspace APIs comply with the Google API Services User Data Policy, including the Limited Use requirements. AI processing runs locally on the operator’s computer. We do not send Google user data to external AI providers or use it to train general-purpose models.</p>
-<h2>Срок хранения и удаление</h2>
-<p>Записи, настройки и сведения о связанных событиях хранятся в базе оператора до удаления. Чтобы остановить подключение в боте, откройте <code>/google</code> и выберите «Отключить» для нужного аккаунта. Бот прекращает работу с этой привязкой и ставит её токены в очередь на удаление из хранилища. Разрешение в аккаунте Google можно отозвать отдельно в разделе <a href="https://myaccount.google.com/connections">подключений Google</a>.</p>
-<p>Отключение и отзыв доступа сами по себе не стирают сохранённые события. Для удаления данных бота и подключения напишите на <a href="mailto:gv2818566@gmail.com">почту поддержки</a> и укажите имя в Telegram. Для защиты данных может потребоваться подтверждение в чате. Копии в резервных архивах могут сохраняться до замены архивов. Записи в Google и сообщения в Telegram удаляются отдельно.</p>
+<h2 data-copy="retention">Data retention and deletion</h2>
+<p data-copy="unlink">The operator’s database retains entries, settings and linked event details until deletion. To disconnect an account in the bot, send <code>/google</code> and choose “Disconnect” for that account. The bot stops using the connection and queues its tokens for deletion from the credential store. You can also revoke access separately in your <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+<p data-copy="deletion">Disconnecting or revoking access does not delete saved events. To request deletion of your bot and connection data, <a href="mailto:gv2818566@gmail.com">email support</a> with your Telegram name. We may ask you to confirm your request in the chat to protect your data. Backup copies may remain until the backups are replaced. Google events and Telegram messages must be deleted separately.</p>
 </main>
-<footer><a href="/">Главная</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Условия использования</a><a href="mailto:gv2818566@gmail.com">Почта поддержки</a></footer>
+<footer>
+  <a href="/" data-copy="home">Home</a>
+  <a href="/privacy.html" data-copy="privacy">Privacy Policy</a>
+  <a href="/terms.html" data-copy="terms">Terms of Service</a>
+  <a href="mailto:gv2818566@gmail.com" data-copy="contact">Email support</a>
+</footer>
+<div class="tgk-language" id="language-picker" hidden>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+  </svg>
+  <select id="language" aria-label="Choose language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ru" lang="ru">Русский</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</div>
+<template id="text-ru">
+  <span data-copy="title">Политика конфиденциальности · TG Календарик</span>
+  <span data-copy="name">TG Календарик</span>
+  <span data-copy="date">top_kalendarik · 29 декабря 2026</span>
+  <span data-copy="privacy">Политика конфиденциальности</span>
+  <span data-copy="received">Что получает бот</span>
+  <span data-copy="telegram">Для ведения календаря и обработки заявок TG Календарик использует идентификаторы Telegram, имя, профиль и статус доступа. Из присланных сообщений, изображений, голосовых записей и файлов бот составляет черновики событий. В них могут быть даты, описание, адрес и часовой пояс. Проверьте черновик перед сохранением. Бот сохраняет выбранный язык в вашем профиле. Сайт запоминает язык в браузере, если доступно локальное хранилище.</span>
+  <span data-copy="google">Google Calendar</span>
+  <span data-copy="once">При разовом сохранении по ссылке данные события передаются Google, когда вы открываете ссылку. Не пересылайте её.</span>
+  <span data-copy="link">При подключении через <code>/google</code> бот получает идентификатор аккаунта Google и адрес электронной почты, чтобы связать выбранный аккаунт с вашим профилем Telegram. Бот проверяет, подтвердил ли Google адрес. Администратор видит в заявке профиль Telegram и адрес Google. Если адрес есть в списке предодобренных, после проверки адреса и возврата в тот же личный чат бот может одобрить привязку автоматически. Остальные заявки проверяет администратор.</span>
+  <span data-copy="permissions">Доступ на чтение списка календарей нужен, чтобы запросить идентификатор, часовой пояс и права записи для основного календаря. Для новых подключений бот запрашивает право просматривать, создавать, изменять и удалять события в календарях, которыми вы владеете. В основном календаре бот сохраняет подтверждённые события и по вашей команде обновляет связанные записи. Перед обновлением он сверяет идентификатор и версию события, чтобы избежать дубликатов и перезаписи независимых изменений.</span>
+  <span data-copy="records">В базе на компьютере оператора сохраняются сведения о подключении, данные связанных событий, их идентификаторы, версии и результаты синхронизации. Прежние подключения с более широкими правами могут сохранять синхронизацию и импортированные записи до отключения. Выданные ранее разрешения Google могут действовать до их отзыва.</span>
+  <span data-copy="transfer">Как передаются и защищаются данные</span>
+  <span data-copy="sharing">Telegram передаёт боту ваши сообщения и доставляет ответы, в том числе сведения о событиях и статусе подключения. Google выполняет вход и операции с календарём. Если вы предоставили другим людям доступ к календарю, они могут видеть события согласно вашим настройкам в Google.</span>
+  <span data-copy="oauth">После согласия Google открывает по HTTPS страницу возврата на сайте проекта, размещённом на GitHub Pages. В адресе запроса к хостингу передаются одноразовый код и служебные параметры входа. Страница убирает параметры из адресной строки и передаёт ответ в Google Apps Script, где он временно кэшируется на срок до трёх минут. В Telegram возвращается одноразовое подтверждение для сопоставления с заявкой. Для обмена кода на токены бот использует дополнительную проверку PKCE. Ключ клиента, секрет проверки и токены доступа не публикуются на сайте.</span>
+  <span data-copy="security">Бот обращается к Google по HTTPS и хранит токены в системном хранилище секретов на компьютере оператора. Вход в панель администратора ограничен. Не отправляйте пароли, коды и ссылки входа в поддержку.</span>
+  <span data-copy="ai">Локальная обработка и искусственный интеллект</span>
+  <span data-copy="processing">Распознавание и редактирование событий с помощью ИИ выполняются на компьютере оператора. Модель может обрабатывать присланный текст, изображение или выбранную для правки запись, включая сведения из ранее синхронизированного события. Бот не отправляет эти данные внешним сервисам ИИ или поставщикам моделей и не использует их для обучения моделей общего назначения.</span>
+  <span data-copy="use">Использование данных Google</span>
+  <span data-copy="policy">Мы используем полученные через API Google Workspace данные и производные сведения только для работы календаря в соответствии с <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, включая требования Limited Use. Мы не продаём эти данные и не используем их для рекламы или обучения моделей общего назначения.</span>
+  <span data-copy="retention">Срок хранения и удаление</span>
+  <span data-copy="unlink">Записи, настройки и сведения о связанных событиях хранятся в базе оператора до удаления. Чтобы остановить подключение в боте, откройте <code>/google</code> и выберите «Отключить» для нужного аккаунта. Бот прекращает работу с этой привязкой и ставит её токены в очередь на удаление из хранилища. Разрешение в аккаунте Google можно отозвать отдельно в разделе <a href="https://myaccount.google.com/connections">подключений Google</a>.</span>
+  <span data-copy="deletion">Отключение и отзыв доступа сами по себе не стирают сохранённые события. Для удаления данных бота и подключения напишите на <a href="mailto:gv2818566@gmail.com">почту поддержки</a> и укажите имя в Telegram. Для защиты данных может потребоваться подтверждение в чате. Копии в резервных архивах могут сохраняться до замены архивов. Записи в Google и сообщения в Telegram удаляются отдельно.</span>
+  <span data-copy="home">Главная</span>
+  <span data-copy="terms">Условия использования</span>
+  <span data-copy="contact">Почта поддержки</span>
+</template>
+<template id="text-zh">
+  <span data-copy="title">隐私政策 · TG Kalendarik</span>
+  <span data-copy="name">TG Kalendarik</span>
+  <span data-copy="date">top_kalendarik · 2026 年 12 月 29 日</span>
+  <span data-copy="privacy">隐私政策</span>
+  <span data-copy="received">机器人接收哪些信息</span>
+  <span data-copy="telegram">TG Kalendarik 使用你的 Telegram 标识符、姓名、个人资料和访问状态来管理日历和处理访问申请。机器人根据你发送的消息、图片、语音和文件生成日程草稿。草稿可能包含日期、描述、地址和时区。请在保存前核对草稿。机器人会在你的个人资料中保存语言偏好。如果浏览器允许本地存储，网站会在浏览器中记住你选择的语言。</span>
+  <span data-copy="google">Google 日历</span>
+  <span data-copy="once">如果你选择通过链接单次保存日程，打开链接时，日程详情就会发送给 Google。请勿转发链接。</span>
+  <span data-copy="link">通过 <code>/google</code> 连接时，机器人会获取你的 Google 账号 ID 和电子邮件地址，将所选账号与你的 Telegram 个人资料关联。机器人会检查该地址是否已通过 Google 验证。管理员可以在申请中看到你的 Telegram 个人资料和 Google 电子邮件地址。如果你的地址在预先批准的名单中，机器人核实地址且你返回原来的私聊后，关联申请可能会自动获批。其他申请由管理员审核。</span>
+  <span data-copy="permissions">机器人需要日历列表的只读权限，以查询主日历的 ID、时区和写入权限。对于新连接，机器人会申请查看、创建、修改和删除日程的权限，范围仅限于你拥有的日历。机器人会将已确认的日程保存到主日历，并根据你的指令更新关联日程。每次更新前，机器人都会核对日程 ID 和版本，以免创建重复日程或覆盖你在其他地方所做的更改。</span>
+  <span data-copy="records">运营方电脑上的数据库会保存连接信息、关联日程的数据、日程 ID、版本和同步结果。此前获取了更广泛权限的连接在断开前可能仍会继续同步并保留已导入的日程。先前授予的 Google 权限在撤销前可能仍然有效。</span>
+  <span data-copy="transfer">我们如何传输和保护数据</span>
+  <span data-copy="sharing">Telegram 会将你的消息传给机器人，并向你发送机器人的回复，包括日程详情和连接状态。Google 负责处理登录和日历操作。与你共享日历的人可能会根据你在 Google 中的共享设置看到日程。</span>
+  <span data-copy="oauth">授权后，Google 会通过 HTTPS 打开项目网站上的回调页面。该网站托管在 GitHub Pages 上。发送给托管服务的请求网址包含一次性授权码和登录参数。页面会从地址栏中移除这些参数，并将响应转发给 Google Apps Script，后者会将响应临时缓存至多三分钟。一次性确认信息会传回 Telegram，用于匹配你的申请。机器人使用授权码换取令牌时会通过 PKCE 进行额外验证。网站不会公开客户端密钥、PKCE 验证码或访问令牌。</span>
+  <span data-copy="security">机器人通过 HTTPS 与 Google 通信，令牌保存在运营方电脑的系统凭据存储区中。管理面板的访问权限受限。请勿向支持团队发送密码、验证码或登录链接。</span>
+  <span data-copy="ai">本地处理与人工智能</span>
+  <span data-copy="processing">用于识别和编辑日程的人工智能在运营方的电脑上运行。模型可能会处理你发送的文本、图片或选定要编辑的记录，包括此前同步的日程信息。机器人不会将这些数据发送给外部人工智能服务或模型提供商，也不会用这些数据训练通用模型。</span>
+  <span data-copy="use">Google 数据的使用</span>
+  <span data-copy="policy">我们仅将通过 Google Workspace API 获取的数据及其衍生数据用于提供日历功能。我们使用和传输这些数据时遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>（Google API 服务用户数据政策），包括其中的有限使用（Limited Use）要求。我们不会出售这些数据，也不会将其用于广告或训练通用模型。</span>
+  <span data-copy="retention">数据保留与删除</span>
+  <span data-copy="unlink">记录、设置和关联日程的信息会保存在运营方的数据库中，直至删除。要在机器人中断开连接，请发送 <code>/google</code>，然后为相应账号选择“断开连接”。机器人会停止使用该连接，并将对应的令牌加入删除队列，等待从凭据存储区中移除。你也可以在 <a href="https://myaccount.google.com/connections">Google 账号的关联设置</a>中单独撤销授权。</span>
+  <span data-copy="deletion">断开连接或撤销授权不会自动删除已保存的日程。如需删除机器人保存的个人数据和连接信息，请<a href="mailto:gv2818566@gmail.com">发送邮件联系支持团队</a>并注明你在 Telegram 中使用的名称。为保护数据，我们可能会请你在聊天中确认请求。备份中的副本可能会保留至备份被替换。Google 中的日程和 Telegram 中的消息需要单独删除。</span>
+  <span data-copy="home">首页</span>
+  <span data-copy="terms">服务条款</span>
+  <span data-copy="contact">联系支持团队</span>
+</template>
+<script>
+(() => {
+  "use strict";
+  function setupLanguage(onChange) {
+    const key = "tgk.language";
+    const select = document.getElementById("language");
+    const targets = Array.from(document.querySelectorAll("[data-copy]"));
+    const copies = {en: new Map(), ru: new Map(), zh: new Map()};
+    for (const element of targets) {
+      copies.en.set(element.dataset.copy, element.tagName === "IMG" ? {alt:element.alt} : element.cloneNode(true));
+    }
+    for (const language of ["ru", "zh"]) {
+      const template = document.getElementById("text-" + language);
+      for (const node of template.content.children) copies[language].set(node.dataset.copy, node);
+    }
+    const normalized = value => value === "ru" || value === "zh" ? value : "en";
+    let active = "en";
+    function render(language) {
+      select.value = language;
+      if (language === active) return;
+      const anchor = document.querySelector("main :target");
+      const pinned = anchor && Math.abs(anchor.getBoundingClientRect().top) < 70;
+      document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
+      select.setAttribute("aria-label", {en:"Choose language",ru:"Выбрать язык",zh:"选择语言"}[language]);
+      for (const element of targets) {
+        const node = copies[language].get(element.dataset.copy);
+        if (!node) continue;
+        if (element.tagName === "IMG") {
+          element.alt = language === "en" ? node.alt : node.textContent;
+        } else {
+          element.replaceChildren(...node.cloneNode(true).childNodes);
+        }
+      }
+      active = language;
+      if (onChange) onChange(language);
+      if (pinned) anchor.scrollIntoView();
+    }
+    select.addEventListener("change", () => {
+      const language = normalized(select.value);
+      render(language);
+      try { localStorage.setItem(key, language); } catch { /* The choice still works on this page. */ }
+    });
+    function restore() {
+      let value;
+      try { value = localStorage.getItem(key); } catch { return; }
+      render(normalized(value));
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+    document.getElementById("language-picker").hidden = false;
+    restore();
+  }
+  setupLanguage();
+})();
+</script>
 </body>
 </html>

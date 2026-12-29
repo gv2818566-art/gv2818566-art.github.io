@@ -1,8 +1,155 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Условия использования · TG Календарик</title><link rel="icon" href="TGK-avatar.png"><link rel="stylesheet" href="site.css">
-<header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt="">TG Календарик</a><small>top_kalendarik</small></header>
-<main><em>top_kalendarik · 27 декабря 2026</em><h1>Условия использования</h1>
-<h2>Назначение</h2><p>TG Календарик помогает составлять расписание в Telegram. Доступ к боту выдаёт администратор. Подключение Google Calendar добровольное. Для подключения через <code>/google</code> выберите свой аккаунт. Бот подключит его основной календарь.</p>
-<h2>Перед сохранением</h2><p>Проверяйте распознанные даты, время и часовой пояс. При прямом подключении бот сохраняет подтверждённые события в основной календарь. Их могут видеть люди, которым вы открыли доступ. При разовом сохранении по ссылке проверьте выбранный календарь в Google. Повторное сохранение по ссылке может создать дубликат.</p>
-<h2>Правила работы</h2><p>Не передавайте чужие данные без разрешения, не рассылайте спам и не мешайте работе сервиса. При нарушениях администратор может ограничить доступ. Доставка уведомлений зависит от доступности бота, Telegram и Google. Для важных сроков используйте дополнительное напоминание.</p>
-<h2>Прекращение использования</h2><p>Вы можете остановить бота и отозвать разрешения Google. Порядок удаления данных описан в <a href="/privacy.html">политике конфиденциальности</a>. По вопросам использования пишите на <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>.</p></main>
-<footer><a href="/">Главная</a><a href="/privacy.html">Политика конфиденциальности</a><a href="/terms.html">Условия использования</a><a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a></footer></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-copy="title">Terms of Service · TG Kalendarik</title>
+<link rel="icon" href="TGK-avatar.png">
+<link rel="stylesheet" href="site.css">
+<style>
+html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+:lang(zh-Hans) h1{letter-spacing:0;line-height:1.2}
+.tgk-language{
+  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  z-index:5;display:inline-flex;align-items:center;color:#173a51;background:#fff;
+  border:1px solid #b6ccdc;border-radius:999px;box-shadow:0 4px 20px #00172933;
+}
+.tgk-language[hidden]{display:none}
+.tgk-language svg{position:absolute;left:14px;color:#006798;pointer-events:none}
+.tgk-language::after{
+  position:absolute;right:17px;width:7px;height:7px;content:"";border-right:2px solid;
+  border-top:2px solid;transform:translateY(2px) rotate(-45deg);pointer-events:none
+}
+.tgk-language select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;padding:9px 36px 9px 41px;
+  min-height:44px;background:transparent;color:inherit;border:0;border-radius:inherit;
+  font:600 16px/1.35 system-ui,sans-serif
+}
+.tgk-language:hover{background:#edf7ff}
+.tgk-language select:focus-visible{outline:3px solid #0080be;outline-offset:3px}
+.tgk-language option{background:white;color:#173a51}
+@media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt=""><span data-copy="name">TG Kalendarik</span></a><small>top_kalendarik</small></header>
+<main>
+<em data-copy="date">top_kalendarik · December 27, 2026</em>
+<h1 data-copy="terms">Terms of Service</h1>
+<h2 data-copy="purpose">What the bot does</h2>
+<p data-copy="service">TG Kalendarik helps you manage your schedule in Telegram. An administrator grants access to the bot. Connecting Google Calendar is optional. To connect it, send <code>/google</code> and choose your own account. The bot will connect its primary calendar.</p>
+<h2 data-copy="check">Before saving an event</h2>
+<p data-copy="save">Check the dates, times and time zone the bot identified. With a direct connection, the bot saves confirmed events to your primary calendar. People you’ve shared your calendar with may see the events. If you use a link to save an event once, check which calendar is selected in Google. Using the link again may create a duplicate.</p>
+<h2 data-copy="rules">Using the service</h2>
+<p data-copy="acceptable">Get permission before sharing anyone else’s data. Do not send spam or disrupt the service. An administrator may restrict access if you break these rules. Notifications depend on the availability of the bot, Telegram and Google. Set a backup reminder for important deadlines.</p>
+<h2 data-copy="leaving">Stopping use of the bot</h2>
+<p data-copy="revoke">You can stop the bot and revoke Google permissions. The <a href="/privacy.html">Privacy Policy</a> explains how to delete your data. For questions about the service, email <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>.</p>
+</main>
+<footer>
+  <a href="/" data-copy="home">Home</a>
+  <a href="/privacy.html" data-copy="privacy">Privacy Policy</a>
+  <a href="/terms.html" data-copy="terms">Terms of Service</a>
+  <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>
+</footer>
+<div class="tgk-language" id="language-picker" hidden>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+  </svg>
+  <select id="language" aria-label="Choose language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ru" lang="ru">Русский</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</div>
+<template id="text-ru">
+  <span data-copy="title">Условия использования · TG Календарик</span>
+  <span data-copy="name">TG Календарик</span>
+  <span data-copy="date">top_kalendarik · 27 декабря 2026</span>
+  <span data-copy="terms">Условия использования</span>
+  <span data-copy="purpose">Назначение</span>
+  <span data-copy="service">TG Календарик помогает составлять расписание в Telegram. Доступ к боту выдаёт администратор. Подключение Google Calendar добровольное. Для подключения через <code>/google</code> выберите свой аккаунт. Бот подключит его основной календарь.</span>
+  <span data-copy="check">Перед сохранением</span>
+  <span data-copy="save">Проверяйте распознанные даты, время и часовой пояс. При прямом подключении бот сохраняет подтверждённые события в основной календарь. Их могут видеть люди, которым вы открыли доступ. При разовом сохранении по ссылке проверьте выбранный календарь в Google. Повторное сохранение по ссылке может создать дубликат.</span>
+  <span data-copy="rules">Правила работы</span>
+  <span data-copy="acceptable">Не передавайте чужие данные без разрешения, не рассылайте спам и не мешайте работе сервиса. При нарушениях администратор может ограничить доступ. Доставка уведомлений зависит от доступности бота, Telegram и Google. Для важных сроков используйте дополнительное напоминание.</span>
+  <span data-copy="leaving">Прекращение использования</span>
+  <span data-copy="revoke">Вы можете остановить бота и отозвать разрешения Google. Порядок удаления данных описан в <a href="/privacy.html">политике конфиденциальности</a>. По вопросам использования пишите на <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>.</span>
+  <span data-copy="home">Главная</span>
+  <span data-copy="privacy">Политика конфиденциальности</span>
+</template>
+<template id="text-zh">
+  <span data-copy="title">服务条款 · TG Kalendarik</span>
+  <span data-copy="name">TG Kalendarik</span>
+  <span data-copy="date">top_kalendarik · 2026 年 12 月 27 日</span>
+  <span data-copy="terms">服务条款</span>
+  <span data-copy="purpose">机器人用途</span>
+  <span data-copy="service">TG Kalendarik 帮助你在 Telegram 中安排日程。管理员负责授予机器人使用权限。你可以自行决定是否连接 Google 日历。如需连接，请发送 <code>/google</code> 并选择你自己的账号。机器人将连接该账号的主日历。</span>
+  <span data-copy="check">保存日程前</span>
+  <span data-copy="save">请核对机器人识别出的日期、时间和时区。直接连接后，机器人会将你确认的日程保存到主日历。有权查看该日历的人可能会看到这些日程。通过链接单次保存时，请核对你在 Google 中选择的日历。再次使用同一链接保存可能导致日程重复。</span>
+  <span data-copy="rules">使用规则</span>
+  <span data-copy="acceptable">未经许可，请勿分享他人的数据。请勿发送垃圾信息或干扰服务运行。违反规则时，管理员可能会限制你的访问权限。通知能否送达取决于机器人、Telegram 和 Google 的可用性。对于重要期限，请另设一个备用提醒。</span>
+  <span data-copy="leaving">停止使用</span>
+  <span data-copy="revoke">你可以停用机器人并撤销 Google 授权。删除数据的方法请参阅<a href="/privacy.html">隐私政策</a>。如有使用方面的问题，请发送邮件至 <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>。</span>
+  <span data-copy="home">首页</span>
+  <span data-copy="privacy">隐私政策</span>
+</template>
+<script>
+(() => {
+  "use strict";
+  function setupLanguage(onChange) {
+    const key = "tgk.language";
+    const select = document.getElementById("language");
+    const targets = Array.from(document.querySelectorAll("[data-copy]"));
+    const copies = {en: new Map(), ru: new Map(), zh: new Map()};
+    for (const element of targets) {
+      copies.en.set(element.dataset.copy, element.tagName === "IMG" ? {alt:element.alt} : element.cloneNode(true));
+    }
+    for (const language of ["ru", "zh"]) {
+      const template = document.getElementById("text-" + language);
+      for (const node of template.content.children) copies[language].set(node.dataset.copy, node);
+    }
+    const normalized = value => value === "ru" || value === "zh" ? value : "en";
+    let active = "en";
+    function render(language) {
+      select.value = language;
+      if (language === active) return;
+      const anchor = document.querySelector("main :target");
+      const pinned = anchor && Math.abs(anchor.getBoundingClientRect().top) < 70;
+      document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
+      select.setAttribute("aria-label", {en:"Choose language",ru:"Выбрать язык",zh:"选择语言"}[language]);
+      for (const element of targets) {
+        const node = copies[language].get(element.dataset.copy);
+        if (!node) continue;
+        if (element.tagName === "IMG") {
+          element.alt = language === "en" ? node.alt : node.textContent;
+        } else {
+          element.replaceChildren(...node.cloneNode(true).childNodes);
+        }
+      }
+      active = language;
+      if (onChange) onChange(language);
+      if (pinned) anchor.scrollIntoView();
+    }
+    select.addEventListener("change", () => {
+      const language = normalized(select.value);
+      render(language);
+      try { localStorage.setItem(key, language); } catch { /* The choice still works on this page. */ }
+    });
+    function restore() {
+      let value;
+      try { value = localStorage.getItem(key); } catch { return; }
+      render(normalized(value));
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+    document.getElementById("language-picker").hidden = false;
+    restore();
+  }
+  setupLanguage();
+})();
+</script>
+</body>
+</html>

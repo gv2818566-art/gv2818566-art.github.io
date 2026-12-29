@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l+MoGYA3cQ0jcUQEWjh3qYCky0TzaA7K6cAx2ID32Ak='; style-src 'unsafe-inline'; connect-src https://script.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Подключение Google Календаря · TG Календарик</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tmqbMtkJtzBexU0V2EXkjfsSY386SK61hhCzm56lrGQ='; style-src 'unsafe-inline'; connect-src https://script.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title data-copy="title">Connect Google Calendar · TG Kalendarik</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#f1f6fa;color:#132f43;display:grid;place-items:center;font:17px/1.53 system-ui,sans-serif;padding:16px}
 main{width:min(100%,32rem);background:white;padding:clamp(22px,6vw,42px);border:1px solid #d5e5ee;border-radius:22px;box-shadow:0 12px 35px #0e37570d}
@@ -14,31 +14,182 @@ h1{font-size:clamp(23px,6vw,30px);line-height:1.16;letter-spacing:-.02em;margin:
 a{display:block;color:white;text-align:center;text-decoration:none;background:#006798;border-radius:12px;padding:14px 8px;font-weight:600;margin:24px 0 12px}a:hover{background:#005479}
 footer{border-top:1px solid #e0e9ef;margin-top:22px;padding-top:16px;font-size:14px;color:#496577}code{color:#005a86}details{font-size:15px;margin-top:15px}summary{cursor:pointer}details code{display:block;overflow-wrap:anywhere;user-select:all;padding:10px;background:#eff6fa;border-radius:8px;margin-top:10px}
 [hidden]{display:none!important}
+
+html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+:lang(zh-Hans) h1{letter-spacing:0;line-height:1.2}
+.tgk-language{
+  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  z-index:5;display:inline-flex;align-items:center;color:#173a51;background:#fff;
+  border:1px solid #b6ccdc;border-radius:999px;box-shadow:0 4px 20px #00172933;
+}
+.tgk-language[hidden]{display:none}
+.tgk-language svg{position:absolute;left:14px;color:#006798;pointer-events:none}
+.tgk-language::after{
+  position:absolute;right:17px;width:7px;height:7px;content:"";border-right:2px solid;
+  border-top:2px solid;transform:translateY(2px) rotate(-45deg);pointer-events:none
+}
+.tgk-language select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;padding:9px 36px 9px 41px;
+  min-height:44px;background:transparent;color:inherit;border:0;border-radius:inherit;
+  font:600 16px/1.35 system-ui,sans-serif
+}
+.tgk-language:hover{background:#edf7ff}
+.tgk-language select:focus-visible{outline:3px solid #0080be;outline-offset:3px}
+.tgk-language option{background:white;color:#173a51}
+@media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
 </style>
 </head>
 <body>
 <main>
-<header><i aria-hidden="true"></i>TG Календарик</header>
+<header><i aria-hidden="true"></i><span data-copy="name">TG Kalendarik</span></header>
 <section role="status" aria-live="polite">
-<h1 id="title">Подключение Google Календаря</h1>
-<p id="info">Вход начинается в личном чате с ботом по команде /google.</p>
+<h1 id="title">Connect Google Calendar</h1>
+<p id="info">Send /google in your private chat with the bot to start signing in.</p>
 </section>
-<a href="https://t.me/top_kalendarik_bot" target="_top" rel="noreferrer noopener" id="back">Открыть Telegram</a>
-<details id="fallback" hidden><summary>Если Telegram не открылся</summary>Отправьте эту команду только в личный чат с @top_kalendarik_bot.<code id="receipt"></code></details>
-<footer>Проверить статус в боте можно командой <code>/google</code>. Не пересылайте адрес страницы или команду подтверждения.</footer>
+<a href="https://t.me/top_kalendarik_bot" target="_top" rel="noreferrer noopener" id="back">Open Telegram</a>
+<details id="fallback" hidden>
+  <summary data-copy="fallback">If Telegram doesn’t open</summary>
+  <span data-copy="warning">Send this command only in your private chat with @top_kalendarik_bot.</span>
+  <code id="receipt"></code>
+</details>
+<footer data-copy="footer">Send <code>/google</code> to the bot to check your connection. Do not share the page address or the confirmation command.</footer>
 </main>
+<div class="tgk-language" id="language-picker" hidden>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+  </svg>
+  <select id="language" aria-label="Choose language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ru" lang="ru">Русский</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</div>
+<template id="text-ru">
+  <span data-copy="title">Подключение Google Календаря · TG Календарик</span>
+  <span data-copy="name">TG Календарик</span>
+  <span data-copy="fallback">Если Telegram не открылся</span>
+  <span data-copy="warning">Отправьте эту команду только в личный чат с @top_kalendarik_bot.</span>
+  <span data-copy="footer">Проверить статус в боте можно командой <code>/google</code>. Не пересылайте адрес страницы или команду подтверждения.</span>
+</template>
+<template id="text-zh">
+  <span data-copy="title">连接 Google 日历 · TG Kalendarik</span>
+  <span data-copy="name">TG Kalendarik</span>
+  <span data-copy="fallback">如果 Telegram 未打开</span>
+  <span data-copy="warning">请仅在与 @top_kalendarik_bot 的私聊中发送此命令。</span>
+  <span data-copy="footer">向机器人发送 <code>/google</code> 即可查看连接状态。请勿分享此页的网址或确认命令。</span>
+</template>
 <script>
 (async () => {
   "use strict";
   const get = id => document.getElementById(id);
   const title = get("title"), info = get("info"), back = get("back");
-  const invalid = () => {
-    title.textContent = "Ссылка для входа недействительна";
-    info.textContent = "Вернитесь в Telegram и запросите новую ссылку через /google.";
+  const copy = {
+    en: {
+      open: "Open Telegram",
+      idle: ["Connect Google Calendar", "Send /google in your private chat with the bot to start signing in."],
+      invalid: ["Invalid sign-in link", "Go back to Telegram and send /google to request a new link."],
+      sending: ["Sending Google’s response", "Keep this page open for a few seconds."],
+      denied: ["Google did not grant access", "Your calendar was not connected. You can try again by sending /google."],
+      complete: ["Confirm in Telegram", "Return to Telegram"],
+      uncertain: ["Couldn’t confirm delivery", "Check in Telegram"],
+      confirm: "Tap the button below, then select “Start” in the bot chat. The bot will check Google’s response and tell you the result.",
+      failed: ["Couldn’t complete the handoff", "Send /google in Telegram to check the status. If the calendar isn’t connected, request a new link."]
+    },
+    ru: {
+      open: "Открыть Telegram",
+      idle: ["Подключение Google Календаря", "Вход начинается в личном чате с ботом по команде /google."],
+      invalid: ["Ссылка для входа недействительна", "Вернитесь в Telegram и запросите новую ссылку через /google."],
+      sending: ["Передаём ответ Google", "Подождите несколько секунд. Не закрывайте страницу."],
+      denied: ["Google не предоставил доступ", "Подключение не выполнено. При необходимости начните вход заново через /google."],
+      complete: ["Подтвердите вход в Telegram", "Вернуться в Telegram"],
+      uncertain: ["Не удалось проверить доставку", "Проверить в Telegram"],
+      confirm: "Нажмите кнопку ниже, затем «Запустить» в чате с ботом. Бот проверит ответ Google и сообщит результат.",
+      failed: ["Не удалось передать ответ", "Проверьте статус командой /google в Telegram. Если подключения нет, запросите новую ссылку."]
+    },
+    zh: {
+      open: "打开 Telegram",
+      idle: ["连接 Google 日历", "请在与机器人的私聊中发送 /google 开始登录。"],
+      invalid: ["登录链接无效", "请返回 Telegram，发送 /google 获取新链接。"],
+      sending: ["正在发送 Google 的响应", "请稍等几秒，不要关闭此页。"],
+      denied: ["Google 未授予访问权限", "日历尚未连接。如需重试，请发送 /google。"],
+      complete: ["请在 Telegram 中确认登录", "返回 Telegram"],
+      uncertain: ["无法确认响应是否送达", "在 Telegram 中查看"],
+      confirm: "点按下方按钮，然后在与机器人的聊天中点按“开始”。机器人将核对 Google 的响应并告知你结果。",
+      failed: ["无法完成登录确认", "请在 Telegram 中发送 /google 查看连接状态。如果日历尚未连接，请获取新链接。"]
+    }
   };
+  let language = "en", status = "idle";
+  function show(next) {
+    status = next;
+    const words = copy[language];
+    const [heading, text] = words[status];
+    const confirming = status === "complete" || status === "uncertain";
+    title.textContent = heading;
+    info.textContent = confirming ? words.confirm : text;
+    back.textContent = confirming ? text : words.open;
+  }
+  const invalid = () => show("invalid");
+  function setupLanguage(onChange) {
+    const key = "tgk.language";
+    const select = document.getElementById("language");
+    const targets = Array.from(document.querySelectorAll("[data-copy]"));
+    const copies = {en: new Map(), ru: new Map(), zh: new Map()};
+    for (const element of targets) {
+      copies.en.set(element.dataset.copy, element.tagName === "IMG" ? {alt:element.alt} : element.cloneNode(true));
+    }
+    for (const language of ["ru", "zh"]) {
+      const template = document.getElementById("text-" + language);
+      for (const node of template.content.children) copies[language].set(node.dataset.copy, node);
+    }
+    const normalized = value => value === "ru" || value === "zh" ? value : "en";
+    let active = "en";
+    function render(language) {
+      select.value = language;
+      if (language === active) return;
+      const anchor = document.querySelector("main :target");
+      const pinned = anchor && Math.abs(anchor.getBoundingClientRect().top) < 70;
+      document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
+      select.setAttribute("aria-label", {en:"Choose language",ru:"Выбрать язык",zh:"选择语言"}[language]);
+      for (const element of targets) {
+        const node = copies[language].get(element.dataset.copy);
+        if (!node) continue;
+        if (element.tagName === "IMG") {
+          element.alt = language === "en" ? node.alt : node.textContent;
+        } else {
+          element.replaceChildren(...node.cloneNode(true).childNodes);
+        }
+      }
+      active = language;
+      if (onChange) onChange(language);
+      if (pinned) anchor.scrollIntoView();
+    }
+    select.addEventListener("change", () => {
+      const language = normalized(select.value);
+      render(language);
+      try { localStorage.setItem(key, language); } catch { /* The choice still works on this page. */ }
+    });
+    function restore() {
+      let value;
+      try { value = localStorage.getItem(key); } catch { return; }
+      render(normalized(value));
+    }
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+    document.getElementById("language-picker").hidden = false;
+    restore();
+  }
   const query = new URLSearchParams(location.search);
   const hasFragment = Boolean(location.hash);
   history.replaceState(null, "", "/google-return.html");
+  try {
+    setupLanguage(value => {
+      language = value;
+      show(status);
+    });
+  } catch { /* An unsupported browser can still complete sign-in in English. */ }
   if (location.origin !== "https://www.tgkalendarik.cc.cd" || window.top !== window.self || hasFragment) return invalid();
   if (!query.toString()) return;
   const one = key => query.getAll(key).length === 1;
@@ -53,8 +204,7 @@ footer{border-top:1px solid #e0e9ef;margin-top:22px;padding-top:16px;font-size:1
   out.searchParams.set("state", state);
   out.searchParams.set("iss", "https://accounts.google.com");
   out.searchParams.set(code ? "code" : "error", code || error);
-  title.textContent = "Передаём ответ Google";
-  info.textContent = "Подождите несколько секунд. Не закрывайте страницу.";
+  show("sending");
   back.hidden = true;
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), 15000);
@@ -70,8 +220,7 @@ footer{border-top:1px solid #e0e9ef;margin-top:22px;padding-top:16px;font-size:1
     clearTimeout(timer);
   }
   if (error) {
-    title.textContent = "Google не предоставил доступ";
-    info.textContent = "Подключение не выполнено. При необходимости начните вход заново через /google.";
+    show("denied");
     back.hidden = false;
     return;
   }
@@ -81,14 +230,11 @@ footer{border-top:1px solid #e0e9ef;margin-top:22px;padding-top:16px;font-size:1
     const receipt = Array.from(digest.slice(0,16), b => b.toString(16).padStart(2,"0")).join("");
     const start = "tgk_" + receipt;
     back.href = "https://t.me/top_kalendarik_bot?start=" + start;
-    back.textContent = uncertain ? "Проверить в Telegram" : "Вернуться в Telegram";
-    title.textContent = uncertain ? "Не удалось проверить доставку" : "Подтвердите вход в Telegram";
-    info.textContent = "Нажмите кнопку ниже, затем «Запустить» в чате с ботом. Бот проверит ответ Google и сообщит результат.";
+    show(uncertain ? "uncertain" : "complete");
     get("receipt").textContent = "/start " + start;
     get("fallback").hidden = false;
   } catch {
-    title.textContent = "Не удалось передать ответ";
-    info.textContent = "Проверьте статус командой /google в Telegram. Если подключения нет, запросите новую ссылку.";
+    show("failed");
   } finally {
     back.hidden = false;
   }
