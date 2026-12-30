@@ -23,7 +23,7 @@
 <section class="hero">
   <div>
     <h1 data-copy="heading">From message<br>to calendar</h1>
-    <p data-copy="caption">Send a message or a photo of your schedule. TG Kalendarik turns it into a draft you can review before saving.</p>
+    <p data-copy="caption">Send a message or a photo of your schedule. Check the draft, then choose where to save it.</p>
     <a class="launch" href="https://t.me/top_kalendarik_bot" data-copy="launch">Open bot in Telegram</a>
   </div>
   <figure class="example">
@@ -44,27 +44,26 @@
 <section class="steps">
   <h2 data-copy="first">Your first event</h2>
   <ol role="list">
-    <li><h3 data-copy="languageStep">Choose a language</h3><p data-copy="steps">Send <code>/start</code> in a private chat. Choose English, Russian or Chinese. To switch later, send <code>/language</code>.</p></li>
-    <li><h3 data-copy="grant">Request access</h3><p data-copy="grantBody">Tap “Request access” or send <code>/access</code>. Once approved, send the details of your meeting.</p></li>
-    <li><h3 data-copy="save">Review the draft</h3><p data-copy="saveBody">Check the date, time zone and location. Keep the event in the bot or select “Save to Google” and confirm a separate copy.</p></li>
+    <li><h3 data-copy="languageStep">Choose a language</h3><p data-copy="steps">Send <code>/start</code> in a private chat. To change the language later, use <code>/language</code>.</p></li>
+    <li><h3 data-copy="grant">Request access</h3><p data-copy="grantBody">Send <code>/access</code>. Once approved, send the bot your meeting details.</p></li>
+    <li><h3 data-copy="save">Review the draft</h3><p data-copy="saveBody">Check the date, time zone and location. Keep the event in the bot or confirm a separate copy with “Save to Google”.</p></li>
   </ol>
 </section>
 <div class="details">
 <h2 data-copy="linkGoogle">Connect Google Calendar</h2>
-<p data-copy="connect">To connect Google Calendar, send <code>/google</code>. The app appears as <b>top_kalendarik</b> on the Google consent screen. Choose your Google Account. The bot will connect its primary calendar.</p>
+<p data-copy="connect">Send <code>/google</code> and choose the Google Account whose primary calendar you want to use. Check that the consent screen says <b>top_kalendarik</b>.</p>
 <h3 data-copy="why">Why the bot asks for Google access</h3>
 <p data-copy="reason">The bot uses your Google Account ID and email address to link your account to your Telegram profile. It reads your calendar list to check your primary calendar’s time zone and whether it can save events there. The bot requests access to events only on calendars you own. It saves the events and changes you confirm to your primary calendar.</p>
 <h3 data-copy="returnStep">Finish linking in Telegram</h3>
-<p data-copy="confirm">After granting access, select “Return to Telegram” on this website, then “Start” in the same private chat. If Google has verified your email address and it is on the preapproved list, the bot may approve the link automatically. An administrator reviews other requests. Wait for the bot to confirm the connection. Never share your password or sign-in codes.</p>
+<p data-copy="confirm">After granting access, select “Return to Telegram”, then “Start” in the same private chat. The bot may approve the link automatically if Google verified your email address and it is on the preapproved list. An administrator reviews other requests. Wait for confirmation in the chat. Never share passwords or sign-in codes.</p>
 <p><a href="/privacy.html#ai" data-copy="data">How we process messages and calendar data</a></p>
-<p data-copy="support">For help with access or using the bot, <a href="mailto:gv2818566@gmail.com">email support</a>.</p>
 </div>
 </main>
 <footer>
   <a aria-current="page" href="/" data-copy="home">Home</a>
   <a href="/privacy.html" data-copy="privacy">Privacy Policy</a>
   <a href="/terms.html" data-copy="terms">Terms of Service</a>
-  <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>
+  <a href="mailto:gv2818566@gmail.com" data-copy="support">Support · gv2818566@gmail.com</a>
 </footer>
 <template id="text-ru">
   <span data-copy="linkGoogle">Подключение Google Календаря</span>
@@ -72,14 +71,14 @@
   <span data-copy="title">Календарь в Telegram · TG Календарик</span>
   <span data-copy="name">TG Календарик</span>
   <span data-copy="heading">Из сообщения<br>в календарь</span>
-  <span data-copy="caption">Отправьте боту сообщение или фото расписания. TG Календарик подготовит черновик, который можно проверить перед сохранением.</span>
+  <span data-copy="caption">Пришлите сообщение или фото расписания. Проверьте черновик и выберите, где сохранить событие.</span>
   <span data-copy="example">«Встреча в пятницу в 15:00, кабинет 204»</span>
   <span data-copy="why">Зачем нужен доступ к Google</span>
-  <span data-copy="connect">Для прямой работы с календарём откройте <code>/google</code>. На экране согласия приложение называется <b>top_kalendarik</b>. Выберите аккаунт Google. Бот подключит его основной календарь.</span>
+  <span data-copy="connect">Отправьте <code>/google</code> и выберите аккаунт, чей основной календарь хотите подключить. На экране согласия проверьте название приложения — <b>top_kalendarik</b>.</span>
   <span data-copy="reason">Идентификатор и адрес электронной почты нужны, чтобы связать аккаунт с вашим профилем в Telegram. Доступ к списку календарей позволяет проверить часовой пояс основного календаря и право записи. Бот запрашивает доступ к событиям только в календарях, которыми вы владеете. В основной календарь он сохраняет подтверждённые вами события и изменения.</span>
-  <span data-copy="confirm">После согласия на сайте проекта нажмите «Вернуться в Telegram», затем «Запустить» в том же личном чате. Если Google подтвердил адрес из списка предодобренных, бот может одобрить привязку автоматически. Остальные заявки проверяет администратор. Дождитесь сообщения о подключении. Пароль и коды входа никому передавать не нужно.</span>
+  <span data-copy="confirm">После подтверждения доступа нажмите «Вернуться в Telegram», затем «Запустить» в том же личном чате. Если адрес есть в списке разрешённых и Google его подтвердил, подключение может пройти автоматически. Остальные заявки проверяет администратор. Дождитесь подтверждения в чате. Никому не передавайте пароль и коды входа.</span>
   <span data-copy="data">Как обрабатываются сообщения и данные календаря</span>
-  <span data-copy="support">Вопросы о доступе и работе бота можно отправить на <a href="mailto:gv2818566@gmail.com">почту поддержки</a>.</span>
+  <span data-copy="support">Поддержка · gv2818566@gmail.com</span>
   <span data-copy="home">Главная</span>
   <span data-copy="privacy">Политика конфиденциальности</span>
   <span data-copy="terms">Условия использования</span>
@@ -90,11 +89,11 @@
   <span data-copy="room">Кабинет 204</span>
   <span data-copy="first">Первое событие</span>
   <span data-copy="languageStep">Выберите язык</span>
-  <span data-copy="steps">Отправьте <code>/start</code> в личном чате. Выберите английский, русский или китайский. Позже язык можно сменить командой <code>/language</code>.</span>
+  <span data-copy="steps">Отправьте <code>/start</code> в личном чате. Позже язык можно сменить командой <code>/language</code>.</span>
   <span data-copy="grant">Запросите доступ</span>
-  <span data-copy="grantBody">Нажмите «Подать заявку» или отправьте <code>/access</code>. После одобрения отправьте боту сообщение о встрече.</span>
+  <span data-copy="grantBody">Отправьте <code>/access</code>. Когда заявку одобрят, напишите боту о встрече.</span>
   <span data-copy="save">Проверьте черновик</span>
-  <span data-copy="saveBody">Сверьте дату, часовой пояс и место. Оставьте событие в боте или выберите «Сохранить в Google» и подтвердите создание отдельной копии.</span>
+  <span data-copy="saveBody">Сверьте дату, часовой пояс и место. Оставьте событие в боте или подтвердите создание копии кнопкой «Сохранить в Google».</span>
 </template>
 <template id="text-zh">
   <span data-copy="linkGoogle">连接 Google 日历</span>
@@ -102,14 +101,14 @@
   <span data-copy="title">Telegram 日历助手 · TG Kalendarik</span>
   <span data-copy="name">TG Kalendarik</span>
   <span data-copy="heading">从消息<br>到日历</span>
-  <span data-copy="caption">发送消息或日程表照片，TG Kalendarik 会生成日程草稿，供你在保存前核对。</span>
+  <span data-copy="caption">发送消息或日程表照片。核对草稿后，选择日程的保存位置。</span>
   <span data-copy="example">“周五下午 3 点，204 室开会”</span>
   <span data-copy="why">为什么需要 Google 访问权限</span>
-  <span data-copy="connect">要直接连接 Google 日历，请发送 <code>/google</code>。Google 授权页面上显示的应用名称是 <b>top_kalendarik</b>。选择你的 Google 账号后，机器人会连接该账号的主日历。</span>
+  <span data-copy="connect">发送 <code>/google</code>，选择要连接其主日历的 Google 账号。请确认授权页面上的应用名称为 <b>top_kalendarik</b>。</span>
   <span data-copy="reason">机器人使用你的 Google 账号 ID 和电子邮件地址，将该账号与你的 Telegram 个人资料关联。读取日历列表是为了核对主日历的时区和写入权限。机器人仅申请访问归你所有的日历中的日程。经你确认的日程和更改会保存到主日历。</span>
-  <span data-copy="confirm">授权后，在本网站上点按“返回 Telegram”，然后在原来的私聊中点按“开始”。如果你的电子邮件地址已通过 Google 验证且在预先批准的名单中，机器人可能会自动批准关联。其他申请由管理员审核。请等待机器人确认连接。切勿向任何人提供密码或登录验证码。</span>
+  <span data-copy="confirm">授权后，点按“返回 Telegram”，然后在原来的私聊中点按“开始”。如果邮箱已通过 Google 验证且在许可名单中，机器人可能会自动批准关联。其他申请由管理员审核。请等待聊天中的确认消息。切勿向他人提供密码或登录验证码。</span>
   <span data-copy="data">我们如何处理消息和日历数据</span>
-  <span data-copy="support">如有访问或使用方面的问题，请<a href="mailto:gv2818566@gmail.com">发送邮件联系支持团队</a>。</span>
+  <span data-copy="support">客服邮箱 · gv2818566@gmail.com</span>
   <span data-copy="home">首页</span>
   <span data-copy="privacy">隐私政策</span>
   <span data-copy="terms">服务条款</span>
@@ -120,11 +119,11 @@
   <span data-copy="room">204 室</span>
   <span data-copy="first">创建首个日程</span>
   <span data-copy="languageStep">选择语言</span>
-  <span data-copy="steps">在私聊中发送 <code>/start</code>，选择英语、俄语或中文。之后可发送 <code>/language</code> 切换语言。</span>
+  <span data-copy="steps">在私聊中发送 <code>/start</code>。之后可用 <code>/language</code> 切换语言。</span>
   <span data-copy="grant">申请访问</span>
-  <span data-copy="grantBody">点按“申请访问”或发送 <code>/access</code>。申请获批后，将会议详情发送给机器人。</span>
+  <span data-copy="grantBody">发送 <code>/access</code>。申请获批后，向机器人发送会议详情。</span>
   <span data-copy="save">核对草稿</span>
-  <span data-copy="saveBody">核对日期、时区和地点。你可以将日程保留在机器人中，也可以选择“保存到 Google”，然后确认另存一份副本。</span>
+  <span data-copy="saveBody">核对日期、时区和地点。你可以只在机器人中保存日程，也可以选择“保存到 Google”并确认创建副本。</span>
 </template>
 <script>
 (() => {

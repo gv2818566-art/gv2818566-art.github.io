@@ -123,7 +123,6 @@ body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:a
 .tgk-language option{background:white;color:#173a51}
 @media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
 
-/* The language switch stays within reach, outside the reading area. */
 @media screen and (max-width:92rem) {
   html:has(#language-picker:not([hidden])) { overflow:hidden;scrollbar-gutter:auto }
   html:has(#language-picker:not([hidden])) body {
@@ -137,11 +136,10 @@ body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:a
 }
 @media print { .tgk-language { display:none } body { padding-bottom:0 } }
 
-/* One keyboard stop for language before the first page link. */
 .details h3 { margin-top:1.55rem;font-size:1.1rem;line-height:1.4 }
 .details h3 + p { margin-top:0 }
-.details p:not([data-copy]):has(> a:only-child) { margin-block:.5rem }
-.details p:not([data-copy]) > a:only-child { min-height:44px;display:inline-flex;align-items:center }
+.details p:has(> a:only-child) { margin-block:.5rem }
+.details p > a:only-child { min-height:44px;display:inline-flex;align-items:center }
 .document main > em { display:block;margin-block-end:.5rem;color:var(--text);font-size:.94rem;font-weight:500 }
 .document main p { line-height:1.68 }
 .document main:lang(zh-Hans) p { line-height:1.85 }

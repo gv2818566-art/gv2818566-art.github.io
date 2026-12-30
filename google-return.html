@@ -45,7 +45,6 @@ summary:hover{text-decoration:underline}details[open] summary{font-weight:650}
 #receipt:not(:empty){display:block;font-variant-numeric:tabular-nums;padding:.85rem;margin-block:.6rem;overflow-wrap:anywhere;background:#f3f7fa;border-radius:9px;user-select:all}
 @media(max-width:26rem){body{align-items:start;padding-inline:.7rem}main{padding:1.2rem}}
 
-/* The language switch stays within reach, outside the reading area. */
 @media screen and (max-width:55rem) {
   html:has(#language-picker:not([hidden])) { overflow:hidden;scrollbar-gutter:auto }
   html:has(#language-picker:not([hidden])) body {
@@ -90,21 +89,21 @@ summary:hover{text-decoration:underline}details[open] summary{font-weight:650}
   <span data-copy="warning">Send this command only in your private chat with @top_kalendarik_bot.</span>
   <code id="receipt"></code>
 </details>
-<footer data-copy="footer">Send <code>/google</code> to the bot to check your connection. Do not share the page address or the confirmation command.</footer>
+<footer data-copy="footer">Check the connection with <code>/google</code> in Telegram. Never share this page’s address or the confirmation command.</footer>
 </main>
 <template id="text-ru">
   <span data-copy="title">Подключение Google Календаря · TG Календарик</span>
   <span data-copy="name">TG Календарик</span>
   <span data-copy="fallback">Если Telegram не открылся</span>
   <span data-copy="warning">Отправьте эту команду только в личный чат с @top_kalendarik_bot.</span>
-  <span data-copy="footer">Проверить статус в боте можно командой <code>/google</code>. Не пересылайте адрес страницы или команду подтверждения.</span>
+  <span data-copy="footer">Статус подключения — <code>/google</code> в Telegram. Не пересылайте адрес страницы или команду подтверждения.</span>
 </template>
 <template id="text-zh">
   <span data-copy="title">连接 Google 日历 · TG Kalendarik</span>
   <span data-copy="name">TG Kalendarik</span>
   <span data-copy="fallback">如果 Telegram 未打开</span>
   <span data-copy="warning">请仅在与 @top_kalendarik_bot 的私聊中发送此命令。</span>
-  <span data-copy="footer">向机器人发送 <code>/google</code> 即可查看连接状态。请勿分享此页的网址或确认命令。</span>
+  <span data-copy="footer">在 Telegram 中发送 <code>/google</code> 查看连接状态。请勿分享此页的网址或确认命令。</span>
 </template>
 <script>
 (async () => {
