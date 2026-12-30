@@ -7,11 +7,11 @@
 <link rel="icon" href="TGK-avatar.png">
 <link rel="stylesheet" href="site.css">
 <style>
-html{scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-top:1.2rem;scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
 body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
 :lang(zh-Hans) h1{letter-spacing:0;line-height:1.2}
 .tgk-language{
-  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(.8rem + env(safe-area-inset-bottom,0px));
   z-index:5;display:inline-flex;align-items:center;color:#173a51;background:#fff;
   border:1px solid #b6ccdc;border-radius:999px;box-shadow:0 4px 20px #00172933;
 }
@@ -27,12 +27,12 @@ body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:b
   font:600 16px/1.35 system-ui,sans-serif
 }
 .tgk-language:hover{background:#edf7ff}
-.tgk-language select:focus-visible{outline:3px solid #0080be;outline-offset:3px}
+.tgk-language select:focus-visible{outline:3px solid #0074a1;outline-offset:1px;box-shadow:0 0 0 5px white}
 .tgk-language option{background:white;color:#173a51}
 @media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
 </style>
 </head>
-<body>
+<body class="document">
 <header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt=""><span data-copy="name">TG Kalendarik</span></a><small>top_kalendarik</small></header>
 <main>
 <em data-copy="date">top_kalendarik · December 27, 2026</em>
@@ -49,7 +49,7 @@ body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:b
 <footer>
   <a href="/" data-copy="home">Home</a>
   <a href="/privacy.html" data-copy="privacy">Privacy Policy</a>
-  <a href="/terms.html" data-copy="terms">Terms of Service</a>
+  <a aria-current="page" href="/terms.html" data-copy="terms">Terms of Service</a>
   <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>
 </footer>
 <div class="tgk-language" id="language-picker" hidden>

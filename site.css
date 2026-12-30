@@ -1,1 +1,86 @@
-*{box-sizing:border-box}body{margin:auto;padding:0 6vw;max-width:1100px;background:#0e1925;color:#e9f2ff;font:18px/1.6 system-ui,sans-serif}header,footer,header a,section{display:flex;align-items:center;gap:14px}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #354453}header a{color:white;text-decoration:none;font-weight:700}img{border-radius:24%}small,em{color:#ff9958;font-style:normal}main{padding:5vw 0}section{gap:6%;min-height:44vh}section img{width:30%;box-shadow:0 25px 70px #00101e}h1{font-size:clamp(32px,5.2vw,62px);letter-spacing:-.04em;line-height:1.07;overflow-wrap:anywhere;margin:.45em 0}h2{font-size:1.35em;margin:1.5em 0 .4em}p{color:#c1d0e0;margin:.4em 0 1em}a{color:#a2caff;text-underline-offset:4px}footer{flex-wrap:wrap;font-size:15px;padding:26px 0;border-top:1px solid #354453}article{padding:22px 26px;background:#192a3c;border-radius:20px;margin-top:18px}article h2{margin:0 0 .5em}code{color:#ffbf8f}@media(max-width:640px){section{flex-direction:column-reverse;align-items:start;gap:18px}header small{display:none}body{font-size:16px}footer{align-items:start;flex-direction:column}}
+* { box-sizing:border-box }
+:root {
+  color-scheme:dark; --navy:#0e1925; --paper:#f5fbff; --text:#c7d7e5; --line:#314659;
+  --orange:#ff9c52; --link:#97dbff; --teal:#00628a;
+  color:var(--paper); background:var(--navy);
+  font:17px/1.62 system-ui,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  scrollbar-gutter:stable;
+}
+body { margin:auto;padding-inline:clamp(1rem,5vw,4rem);max-width:73rem;overflow-wrap:anywhere }
+header,footer,header a { display:flex;gap:.8rem;align-items:center }
+header { padding:1.24rem 0;border-bottom:1px solid var(--line);justify-content:space-between }
+header img { border-radius:12px }
+header a { font-size:1.14rem;font-weight:720;color:var(--paper);text-decoration:none }
+header small { color:var(--text);font-variant-numeric:tabular-nums }
+header small::before { content:"@" }
+main { padding-block:clamp(2rem,4vw,4rem) }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance;line-height:1.18 }
+h1 { margin-block:.3em .42em;font-size:clamp(2.1rem,5.4vw,4rem);letter-spacing:-.043em;font-weight:760 }
+h2 { font-size:clamp(1.34rem,2.4vw,1.72rem);margin-block:1.7em .5em;letter-spacing:-.022em }
+h3 { font-size:1.08rem;margin-bottom:.6em }
+p { max-width:69ch;color:var(--text);margin-block:.65rem 1rem;text-wrap:pretty }
+:lang(zh-Hans) :is(h1,h2,h3) { letter-spacing:normal;line-height:1.35 }
+:lang(zh-Hans) p { max-width:40em;line-height:1.85 }
+em { font-weight:650;font-style:normal;color:var(--orange);font-size:.92rem }
+a { color:var(--link);text-underline-offset:.2em;overflow-wrap:anywhere }
+a:hover { color:white;text-decoration-thickness:2px }
+a:active { color:var(--orange) }
+:focus-visible { outline:3px solid var(--orange);outline-offset:4px }
+code { color:#ffc392;font-size:.95em;overflow-wrap:anywhere }
+b { color:var(--paper) }
+[id] { scroll-margin-block:1.4rem }
+.hero { display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:clamp(1.5rem,5vw,4.2rem);padding-block:1rem clamp(2.25rem,5vw,4rem) }
+.hero > * { min-width:0 }
+.hero p { max-width:44ch }
+.launch { display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:.7rem;
+  padding:.65rem 1.4rem;background:var(--orange);color:var(--navy);font-weight:730;text-decoration:none;
+  border-radius:10px;text-align:center }
+.launch:hover,.launch:active { color:var(--navy);background:#ffb77f }
+.launch:focus-visible { outline-color:white }
+.example { margin:0;padding:clamp(.95rem,2vw,1.5rem);background:#183448;border-radius:20px }
+.example blockquote { margin:0 0 1.1rem auto;max-width:88%;width:fit-content;padding:.85rem 1.1rem;text-wrap:balance;
+  line-height:1.45;border-radius:14px 14px 4px 14px;color:#eaf8ff;background:#065b80 }
+.example .draft { display:flex;align-items:flex-start;gap:1rem;color:#142f40;background:#fff;
+  padding:clamp(1rem,2vw,1.45rem);border-radius:11px }
+.draft em { font-size:.84rem;color:var(--teal) }
+.draft h2 { font-size:clamp(1.35rem,2vw,1.65rem);margin:.33em 0 }
+.draft p { color:#36576c;margin:0;font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.5 }
+.draft svg { flex:none;margin-top:.25rem;color:var(--teal) }
+.steps { border-block:1px solid var(--line);padding-block:2rem }
+.steps h2 { margin:0 0 1.35rem }
+.steps ol { margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;list-style:none;counter-reset:step }
+.steps li { counter-increment:step;position:relative;padding-left:2.55rem }
+.steps li::before { content:counter(step);position:absolute;inset:0 auto auto 0;background:#1a3b50;
+  width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:50%;font-weight:680;
+  font-variant-numeric:tabular-nums;color:#afdefb }
+.steps li h3 { margin-top:.26rem }
+.steps li p { margin:0;font-size:.96rem }
+.document main, .details { max-width:47rem }
+.document h1 { font-size:clamp(2rem,4.4vw,3rem) }
+.document :target { text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:.24em }
+.document p[lang="en"] { border-inline-start:3px solid var(--orange);padding-left:1rem }
+footer { flex-wrap:wrap;font-size:.94rem;gap:.2rem 1.6rem;border-top:1px solid var(--line);padding-block:1rem }
+footer a { display:inline-flex;align-items:center;min-height:44px }
+footer a[aria-current] { color:var(--paper);font-weight:680;text-decoration-thickness:2px }
+@media(max-width:50rem){
+  .hero,.steps ol { grid-template-columns:minmax(0,1fr) }
+  .hero { padding-top:0 }
+  .hero h1 { font-size:clamp(2.1rem,8vw,3rem) }
+  .example { max-width:32rem }
+  .steps ol { gap:1.3rem }
+  .steps li { max-width:40rem }
+  main { padding-block:1.7rem }
+}
+@media(max-width:32rem){
+  :root { font-size:16px }
+  header small { display:none }
+  footer { align-items:flex-start;flex-direction:column }
+  .draft svg { width:27px;height:27px }
+  .example .draft { gap:.7rem }
+  .launch { width:100% }
+}
+@media(forced-colors:active){
+  .launch,.example blockquote,.example .draft { border:1px solid ButtonText }
+  :focus-visible { outline-color:Highlight }
+}
