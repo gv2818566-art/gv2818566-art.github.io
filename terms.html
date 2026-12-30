@@ -6,34 +6,19 @@
 <title data-copy="title">Terms of Service · TG Kalendarik</title>
 <link rel="icon" href="TGK-avatar.png">
 <link rel="stylesheet" href="site.css">
-<style>
-html{scroll-padding-top:1.2rem;scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
-body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
-:lang(zh-Hans) h1{letter-spacing:0;line-height:1.2}
-.tgk-language{
-  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(.8rem + env(safe-area-inset-bottom,0px));
-  z-index:5;display:inline-flex;align-items:center;color:#173a51;background:#fff;
-  border:1px solid #b6ccdc;border-radius:999px;box-shadow:0 4px 20px #00172933;
-}
-.tgk-language[hidden]{display:none}
-.tgk-language svg{position:absolute;left:14px;color:#006798;pointer-events:none}
-.tgk-language::after{
-  position:absolute;right:17px;width:7px;height:7px;content:"";border-right:2px solid;
-  border-top:2px solid;transform:translateY(2px) rotate(-45deg);pointer-events:none
-}
-.tgk-language select{
-  appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;padding:9px 36px 9px 41px;
-  min-height:44px;background:transparent;color:inherit;border:0;border-radius:inherit;
-  font:600 16px/1.35 system-ui,sans-serif
-}
-.tgk-language:hover{background:#edf7ff}
-.tgk-language select:focus-visible{outline:3px solid #0074a1;outline-offset:1px;box-shadow:0 0 0 5px white}
-.tgk-language option{background:white;color:#173a51}
-@media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
-</style>
 </head>
 <body class="document">
-<header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt=""><span data-copy="name">TG Kalendarik</span></a><small>top_kalendarik</small></header>
+<div class="tgk-language" id="language-picker" hidden>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+  </svg>
+  <select id="language" aria-label="Choose language" autocomplete="off">
+    <option value="en" lang="en">English</option>
+    <option value="ru" lang="ru">Русский</option>
+    <option value="zh" lang="zh-Hans">简体中文</option>
+  </select>
+</div>
+<header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt=""><span data-copy="name">TG Kalendarik</span></a><small dir="ltr">@top_kalendarik_bot</small></header>
 <main>
 <em data-copy="date">top_kalendarik · December 27, 2026</em>
 <h1 data-copy="terms">Terms of Service</h1>
@@ -52,16 +37,6 @@ body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:b
   <a aria-current="page" href="/terms.html" data-copy="terms">Terms of Service</a>
   <a href="mailto:gv2818566@gmail.com">gv2818566@gmail.com</a>
 </footer>
-<div class="tgk-language" id="language-picker" hidden>
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
-  </svg>
-  <select id="language" aria-label="Choose language" autocomplete="off">
-    <option value="en" lang="en">English</option>
-    <option value="ru" lang="ru">Русский</option>
-    <option value="zh" lang="zh-Hans">简体中文</option>
-  </select>
-</div>
 <template id="text-ru">
   <span data-copy="title">Условия использования · TG Календарик</span>
   <span data-copy="name">TG Календарик</span>

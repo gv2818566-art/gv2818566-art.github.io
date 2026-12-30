@@ -12,13 +12,12 @@ header { padding:1.24rem 0;border-bottom:1px solid var(--line);justify-content:s
 header img { border-radius:12px }
 header a { font-size:1.14rem;font-weight:720;color:var(--paper);text-decoration:none }
 header small { color:var(--text);font-variant-numeric:tabular-nums }
-header small::before { content:"@" }
 main { padding-block:clamp(2rem,4vw,4rem) }
 h1,h2,h3,p { margin:0 }
 h1,h2,h3 { text-wrap:balance;line-height:1.18 }
-h1 { margin-block:.3em .42em;font-size:clamp(2.1rem,5.4vw,4rem);letter-spacing:-.043em;font-weight:760 }
+h1 { margin-block:0 .42em;font-size:clamp(2.1rem,5.4vw,4rem);letter-spacing:-.043em;font-weight:760 }
 h2 { font-size:clamp(1.34rem,2.4vw,1.72rem);margin-block:1.7em .5em;letter-spacing:-.022em }
-h3 { font-size:1.08rem;margin-bottom:.6em }
+h3 { font-size:1.1rem;margin-bottom:.6em }
 p { max-width:69ch;color:var(--text);margin-block:.65rem 1rem;text-wrap:pretty }
 :lang(zh-Hans) :is(h1,h2,h3) { letter-spacing:normal;line-height:1.35 }
 :lang(zh-Hans) p { max-width:40em;line-height:1.85 }
@@ -32,7 +31,7 @@ b { color:var(--paper) }
 [id] { scroll-margin-block:1.4rem }
 .hero { display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:clamp(1.5rem,5vw,4.2rem);padding-block:1rem clamp(2.25rem,5vw,4rem) }
 .hero > * { min-width:0 }
-.hero p { max-width:44ch }
+.hero p { max-width:43ch }
 .launch { display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:.7rem;
   padding:.65rem 1.4rem;background:var(--orange);color:var(--navy);font-weight:730;text-decoration:none;
   border-radius:10px;text-align:center }
@@ -43,9 +42,10 @@ b { color:var(--paper) }
   line-height:1.45;border-radius:14px 14px 4px 14px;color:#eaf8ff;background:#065b80 }
 .example .draft { display:flex;align-items:flex-start;gap:1rem;color:#142f40;background:#fff;
   padding:clamp(1rem,2vw,1.45rem);border-radius:11px }
-.draft em { font-size:.84rem;color:var(--teal) }
-.draft h2 { font-size:clamp(1.35rem,2vw,1.65rem);margin:.33em 0 }
+.draft em { display:block;margin-top:.7rem;font-size:.94rem;color:var(--teal) }
+.draft h2 { font-size:clamp(1.35rem,2vw,1.65rem);margin:0 0 .32em }
 .draft p { color:#36576c;margin:0;font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.5 }
+.draft > div { min-width:0 }
 .draft svg { flex:none;margin-top:.25rem;color:var(--teal) }
 .steps { border-block:1px solid var(--line);padding-block:2rem }
 .steps h2 { margin:0 0 1.35rem }
@@ -55,13 +55,13 @@ b { color:var(--paper) }
   width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:50%;font-weight:680;
   font-variant-numeric:tabular-nums;color:#afdefb }
 .steps li h3 { margin-top:.26rem }
-.steps li p { margin:0;font-size:.96rem }
+.steps li p { margin:0 }
 .document main, .details { max-width:47rem }
 .document h1 { font-size:clamp(2rem,4.4vw,3rem) }
 .document :target { text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:.24em }
-.document p[lang="en"] { border-inline-start:3px solid var(--orange);padding-left:1rem }
+.document p[lang="en"] { padding:1rem 1.15rem;border-radius:10px;background:#183448;color:var(--paper) }
 footer { flex-wrap:wrap;font-size:.94rem;gap:.2rem 1.6rem;border-top:1px solid var(--line);padding-block:1rem }
-footer a { display:inline-flex;align-items:center;min-height:44px }
+footer a { min-width:0;display:inline-flex;align-items:center;min-height:44px }
 footer a[aria-current] { color:var(--paper);font-weight:680;text-decoration-thickness:2px }
 @media(max-width:50rem){
   .hero,.steps ol { grid-template-columns:minmax(0,1fr) }
@@ -75,6 +75,8 @@ footer a[aria-current] { color:var(--paper);font-weight:680;text-decoration-thic
 @media(max-width:32rem){
   :root { font-size:16px }
   header small { display:none }
+  header { padding-block:.8rem }
+  .steps li { padding-left:2.35rem }
   footer { align-items:flex-start;flex-direction:column }
   .draft svg { width:27px;height:27px }
   .example .draft { gap:.7rem }
@@ -83,4 +85,70 @@ footer a[aria-current] { color:var(--paper);font-weight:680;text-decoration-thic
 @media(forced-colors:active){
   .launch,.example blockquote,.example .draft { border:1px solid ButtonText }
   :focus-visible { outline-color:Highlight }
+}
+
+@media (min-width:32.01rem) { header { flex-wrap:wrap } }
+@media (max-width:22rem) {
+  .draft svg { display:none }
+  .hero h1 { font-size:1.95rem }
+  .example blockquote { max-width:100% }
+}
+@media (pointer:coarse) { .details a { display:inline-block;padding-block:10px } }
+@media print {
+  :root { background:white;color:black }
+  a,p,header a,header small,code,b,.document p[lang="en"] { color:black }
+}
+
+html{scroll-padding-top:1.2rem;scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+:lang(zh-Hans) h1{letter-spacing:0;line-height:1.2}
+.tgk-language{
+  position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(.8rem + env(safe-area-inset-bottom,0px));
+  z-index:5;display:inline-flex;align-items:center;color:#173a51;background:#fff;
+  border:1px solid #b6ccdc;border-radius:999px;max-width:calc(100vw - 2rem);
+}
+.tgk-language[hidden]{display:none}
+.tgk-language svg{position:absolute;left:14px;color:#006798;pointer-events:none}
+.tgk-language::after{
+  position:absolute;right:17px;width:7px;height:7px;content:"";border-right:2px solid;
+  border-top:2px solid;transform:translateY(2px) rotate(-45deg);pointer-events:none
+}
+.tgk-language select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;padding:9px 36px 9px 41px;
+  min-width:0;min-height:44px;background:transparent;color:inherit;border:0;border-radius:inherit;
+  font:600 16px/1.35 system-ui,sans-serif
+}
+.tgk-language:hover{background:#edf7ff}
+.tgk-language select:focus-visible{outline:3px solid #0074a1;outline-offset:1px;box-shadow:0 0 0 5px white}
+.tgk-language option{background:white;color:#173a51}
+@media (forced-colors:active){.tgk-language{border-color:ButtonText}.tgk-language select:focus-visible{outline-color:Highlight}}
+
+/* The language switch stays within reach, outside the reading area. */
+@media screen and (max-width:92rem) {
+  html:has(#language-picker:not([hidden])) { overflow:hidden;scrollbar-gutter:auto }
+  html:has(#language-picker:not([hidden])) body {
+    --shelf:calc(64px + env(safe-area-inset-bottom,0px));
+    min-height:0;max-width:none;height:calc(100vh - var(--shelf));height:calc(100dvh - var(--shelf));
+    overflow:auto;scrollbar-gutter:stable;scroll-padding-block:1.2rem;
+    padding-bottom:.8rem;border-bottom:1px solid var(--line);
+  }
+  .tgk-language { bottom:calc(9px + env(safe-area-inset-bottom,0px)) }
+  body > :is(header,main,footer) { max-width:65rem;margin-inline:auto }
+}
+@media print { .tgk-language { display:none } body { padding-bottom:0 } }
+
+/* One keyboard stop for language before the first page link. */
+.details h3 { margin-top:1.55rem;font-size:1.1rem;line-height:1.4 }
+.details h3 + p { margin-top:0 }
+.details p:not([data-copy]):has(> a:only-child) { margin-block:.5rem }
+.details p:not([data-copy]) > a:only-child { min-height:44px;display:inline-flex;align-items:center }
+.document main > em { display:block;margin-block-end:.5rem;color:var(--text);font-size:.94rem;font-weight:500 }
+.document main p { line-height:1.68 }
+.document main:lang(zh-Hans) p { line-height:1.85 }
+.document main h2 { scroll-margin-block-start:1rem }
+footer a:focus-visible { border-radius:4px;outline-offset:1px }
+@media(max-width:32rem) {
+  footer { gap:0;align-items:stretch }
+  footer a { width:100%;padding-block:.5rem;border-bottom:1px solid var(--line) }
+  footer a:last-child { border-bottom:0 }
 }
