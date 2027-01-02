@@ -20,21 +20,22 @@
 </div>
 <header><a href="/"><img src="TGK-avatar.png" width="46" height="46" alt=""><span data-copy="name">TG Kalendarik</span></a><small dir="ltr">@top_kalendarik_bot</small></header>
 <main>
-<em data-copy="date">top_kalendarik · December 29, 2026</em>
+<em data-copy="date">top_kalendarik · January 2, 2027</em>
 <h1 data-copy="privacy">Privacy Policy</h1>
 <h2 data-copy="received">What the bot receives</h2>
 <p data-copy="telegram">TG Kalendarik uses your Telegram identifiers, name, profile and access status to manage your calendar and process access requests. The bot drafts events from the messages, images, voice recordings and files you send. Drafts may include dates, a description, an address and a time zone. Review each draft before saving. The bot saves your language preference in your profile. This website remembers your language in your browser when local storage is available.</p>
 <h2 data-copy="google">Google Calendar</h2>
 <p data-copy="once">If you use a link to save an event once, opening the link sends the event details to Google. Do not forward the link.</p>
 <p data-copy="link">When you connect via <code>/google</code>, the bot receives your Google Account ID and email address to link the selected account to your Telegram profile. It checks whether Google has verified the address. The administrator sees your Telegram profile and Google email address in the request. If your email address is on the preapproved list, the bot may approve the link automatically after it verifies the address and you return to the same private chat. An administrator reviews other requests.</p>
-<p data-copy="permissions">The bot needs read-only access to your calendar list to request your primary calendar’s ID, time zone and write permissions. For new connections, it requests permission to view, create, edit and delete events only on calendars you own. It saves confirmed events to your primary calendar and updates linked events at your request. Before each update, it checks the event ID and version to avoid creating duplicates or overwriting changes made elsewhere.</p>
+<p data-copy="permissions">The bot uses read-only calendar list access to check your primary calendar’s ID, time zone and write access. For new connections, Google groups viewing, creating, editing and deleting events on calendars you own in a single permission. The bot saves an event you confirm to your existing primary calendar and updates it when you ask. It checks the event ID and version first to avoid duplicates and protect edits made elsewhere. In this export mode, removing a plan from the bot leaves its Google copy intact. To remove that copy, delete it in Google Calendar.</p>
 <p data-copy="records">A database on the operator’s computer stores connection details, linked event data, event IDs, versions and sync results. Older connections with broader permissions may continue to sync and retain imported events until you disconnect them. Previous Google permissions may remain in effect until revoked.</p>
 <h2 data-copy="transfer">How we transfer and protect data</h2>
 <p data-copy="sharing">Telegram sends your messages to the bot and delivers its replies, including event details and connection status. Google handles sign-in and calendar operations. People you’ve shared your calendar with may see events according to your Google sharing settings.</p>
 <p data-copy="oauth">After you grant access, Google opens a return page over HTTPS on the project website hosted by GitHub Pages. The request URL sent to the hosting service includes a one-time code and sign-in parameters. The page removes the parameters from the address bar and forwards the response to Google Apps Script, which caches it for up to three minutes. A one-time confirmation is sent back to Telegram to match the response to your request. The bot uses PKCE as an additional check when exchanging the code for tokens. The website does not publish the client secret, PKCE verifier or access tokens.</p>
 <p data-copy="security">The bot communicates with Google over HTTPS and stores tokens in the system credential store on the operator’s computer. Access to the admin panel is restricted. Never send passwords, codes or sign-in links to support.</p>
 <h2 id="ai" data-copy="ai">Local processing and artificial intelligence</h2>
-<p data-copy="processing">The AI that identifies and edits events runs on the operator’s computer. The model may process the text or image you send or the entry you select for editing, including details from a previously synced event. The bot does not send this data to external AI services or model providers or use it to train general-purpose models.</p>
+<p data-copy="processing">TG Kalendarik runs self-hosted AI models on the operator’s computer. They process the text, images or voice messages you send and entries you choose to edit. These may include details of previously synced events. Any AI processing of Google user data happens locally. We never share that data with model providers for inference, training or any other purpose.</p>
+<p data-copy="training">We do not use, transfer or sell Google user data to train or improve foundation models or other general-purpose AI or machine learning models. This applies to raw data and to data derived from it, including aggregated and anonymized data.</p>
 <h2 id="limited-use" data-copy="use">Use of Google data</h2>
 <p data-copy="policy">We use Google Workspace API data and the information derived from it only to provide calendar features. We never sell this data or use it for advertising. See the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>.</p>
 <p lang="en">Our use and transfer of raw and derived data received through Google Workspace APIs comply with the Google API Services User Data Policy, including the Limited Use requirements. AI processing runs locally on the operator’s computer. We do not send Google user data to external AI providers or use it to train general-purpose models.</p>
@@ -51,21 +52,22 @@
 <template id="text-ru">
   <span data-copy="title">Политика конфиденциальности · TG Календарик</span>
   <span data-copy="name">TG Календарик</span>
-  <span data-copy="date">top_kalendarik · 29 декабря 2026</span>
+  <span data-copy="date">top_kalendarik · 2 января 2027</span>
   <span data-copy="privacy">Политика конфиденциальности</span>
   <span data-copy="received">Что получает бот</span>
   <span data-copy="telegram">Для ведения календаря и обработки заявок TG Календарик использует идентификаторы Telegram, имя, профиль и статус доступа. Из присланных сообщений, изображений, голосовых записей и файлов бот составляет черновики событий. В них могут быть даты, описание, адрес и часовой пояс. Проверьте черновик перед сохранением. Бот сохраняет выбранный язык в вашем профиле. Сайт запоминает язык в браузере, если доступно локальное хранилище.</span>
   <span data-copy="google">Google Calendar</span>
   <span data-copy="once">При разовом сохранении по ссылке данные события передаются Google, когда вы открываете ссылку. Не пересылайте её.</span>
   <span data-copy="link">При подключении через <code>/google</code> бот получает идентификатор аккаунта Google и адрес электронной почты, чтобы связать выбранный аккаунт с вашим профилем Telegram. Бот проверяет, подтвердил ли Google адрес. Администратор видит в заявке профиль Telegram и адрес Google. Если адрес есть в списке предодобренных, после проверки адреса и возврата в тот же личный чат бот может одобрить привязку автоматически. Остальные заявки проверяет администратор.</span>
-  <span data-copy="permissions">Доступ на чтение списка календарей нужен, чтобы запросить идентификатор, часовой пояс и права записи для основного календаря. Для новых подключений бот запрашивает право просматривать, создавать, изменять и удалять события в календарях, которыми вы владеете. В основном календаре бот сохраняет подтверждённые события и по вашей команде обновляет связанные записи. Перед обновлением он сверяет идентификатор и версию события, чтобы избежать дубликатов и перезаписи независимых изменений.</span>
+  <span data-copy="permissions">Бот запрашивает доступ на чтение списка календарей, чтобы узнать идентификатор и часовой пояс основного календаря и проверить право записи. Для новых подключений Google объединяет в одном разрешении просмотр, создание, изменение и удаление событий в календарях, которыми вы владеете. Бот сохраняет подтверждённое событие в вашем основном календаре и обновляет его по вашей команде. Сначала он сверяет идентификатор и версию события, чтобы избежать дублей и сохранить правки, сделанные вне бота. В этом режиме экспорта при удалении плана в боте его копия остаётся в Google. Удалить её можно в Google Календаре.</span>
   <span data-copy="records">В базе на компьютере оператора сохраняются сведения о подключении, данные связанных событий, их идентификаторы, версии и результаты синхронизации. Прежние подключения с более широкими правами могут сохранять синхронизацию и импортированные записи до отключения. Выданные ранее разрешения Google могут действовать до их отзыва.</span>
   <span data-copy="transfer">Как передаются и защищаются данные</span>
   <span data-copy="sharing">Telegram передаёт боту ваши сообщения и доставляет ответы, в том числе сведения о событиях и статусе подключения. Google выполняет вход и операции с календарём. Если вы предоставили другим людям доступ к календарю, они могут видеть события согласно вашим настройкам в Google.</span>
   <span data-copy="oauth">После согласия Google открывает по HTTPS страницу возврата на сайте проекта, размещённом на GitHub Pages. В адресе запроса к хостингу передаются одноразовый код и служебные параметры входа. Страница убирает параметры из адресной строки и передаёт ответ в Google Apps Script, где он временно кэшируется на срок до трёх минут. В Telegram возвращается одноразовое подтверждение для сопоставления с заявкой. Для обмена кода на токены бот использует дополнительную проверку PKCE. Ключ клиента, секрет проверки и токены доступа не публикуются на сайте.</span>
   <span data-copy="security">Бот обращается к Google по HTTPS и хранит токены в системном хранилище секретов на компьютере оператора. Вход в панель администратора ограничен. Не отправляйте пароли, коды и ссылки входа в поддержку.</span>
   <span data-copy="ai">Локальная обработка и искусственный интеллект</span>
-  <span data-copy="processing">Распознавание и редактирование событий с помощью ИИ выполняются на компьютере оператора. Модель может обрабатывать присланный текст, изображение или выбранную для правки запись, включая сведения из ранее синхронизированного события. Бот не отправляет эти данные внешним сервисам ИИ или поставщикам моделей и не использует их для обучения моделей общего назначения.</span>
+  <span data-copy="processing">Модели ИИ работают локально на компьютере оператора. Они обрабатывают присланные тексты, изображения, голосовые сообщения и записи, которые вы выбираете для правки. В них могут быть сведения из ранее синхронизированных событий. ИИ обрабатывает данные Google только локально. Мы не передаём эти данные поставщикам моделей ни для обработки, ни для обучения, ни для других целей.</span>
+  <span data-copy="training">Мы не используем, не передаём и не продаём данные Google для обучения или улучшения базовых моделей и других моделей ИИ и машинного обучения общего назначения. Это относится к исходным и производным данным, включая агрегированные и обезличенные сведения.</span>
   <span data-copy="use">Использование данных Google</span>
   <span data-copy="policy">Мы используем полученные через API Google Workspace данные и производные сведения только для работы календаря в соответствии с <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, включая требования Limited Use. Мы не продаём эти данные и не используем их для рекламы или обучения моделей общего назначения.</span>
   <span data-copy="retention">Срок хранения и удаление</span>
@@ -78,21 +80,22 @@
 <template id="text-zh">
   <span data-copy="title">隐私政策 · TG Kalendarik</span>
   <span data-copy="name">TG Kalendarik</span>
-  <span data-copy="date">top_kalendarik · 2026 年 12 月 29 日</span>
+  <span data-copy="date">top_kalendarik · 2027 年 1 月 2 日</span>
   <span data-copy="privacy">隐私政策</span>
   <span data-copy="received">机器人接收哪些信息</span>
   <span data-copy="telegram">TG Kalendarik 使用你的 Telegram 标识符、姓名、个人资料和访问状态来管理日历和处理访问申请。机器人根据你发送的消息、图片、语音和文件生成日程草稿。草稿可能包含日期、描述、地址和时区。请在保存前核对草稿。机器人会在你的个人资料中保存语言偏好。如果浏览器允许本地存储，网站会在浏览器中记住你选择的语言。</span>
   <span data-copy="google">Google 日历</span>
   <span data-copy="once">如果你选择通过链接单次保存日程，打开链接时，日程详情就会发送给 Google。请勿转发链接。</span>
   <span data-copy="link">通过 <code>/google</code> 连接时，机器人会获取你的 Google 账号 ID 和电子邮件地址，将所选账号与你的 Telegram 个人资料关联。机器人会检查该地址是否已通过 Google 验证。管理员可以在申请中看到你的 Telegram 个人资料和 Google 电子邮件地址。如果你的地址在预先批准的名单中，机器人核实地址且你返回原来的私聊后，关联申请可能会自动获批。其他申请由管理员审核。</span>
-  <span data-copy="permissions">机器人需要日历列表的只读权限，以查询主日历的 ID、时区和写入权限。对于新连接，机器人会申请查看、创建、修改和删除日程的权限，范围仅限于你拥有的日历。机器人会将已确认的日程保存到主日历，并根据你的指令更新关联日程。每次更新前，机器人都会核对日程 ID 和版本，以免创建重复日程或覆盖你在其他地方所做的更改。</span>
+  <span data-copy="permissions">机器人使用日历列表的只读权限，获取主日历的 ID 和时区，并检查写入权限。对于新连接，Google 将查看、创建、修改和删除你所拥有日历中的日程合并为一项权限。机器人会将你确认的日程保存到现有主日历，并根据你的指令更新该日程。更新前会核对日程 ID 和版本，以免创建重复日程或覆盖你在其他地方所做的修改。在这种导出模式下，从机器人中删除计划后，Google 中的副本仍会保留。如需删除该副本，请在 Google 日历中操作。</span>
   <span data-copy="records">运营方电脑上的数据库会保存连接信息、关联日程的数据、日程 ID、版本和同步结果。此前获取了更广泛权限的连接在断开前可能仍会继续同步并保留已导入的日程。先前授予的 Google 权限在撤销前可能仍然有效。</span>
   <span data-copy="transfer">我们如何传输和保护数据</span>
   <span data-copy="sharing">Telegram 会将你的消息传给机器人，并向你发送机器人的回复，包括日程详情和连接状态。Google 负责处理登录和日历操作。与你共享日历的人可能会根据你在 Google 中的共享设置看到日程。</span>
   <span data-copy="oauth">授权后，Google 会通过 HTTPS 打开项目网站上的回调页面。该网站托管在 GitHub Pages 上。发送给托管服务的请求网址包含一次性授权码和登录参数。页面会从地址栏中移除这些参数，并将响应转发给 Google Apps Script，后者会将响应临时缓存至多三分钟。一次性确认信息会传回 Telegram，用于匹配你的申请。机器人使用授权码换取令牌时会通过 PKCE 进行额外验证。网站不会公开客户端密钥、PKCE 验证码或访问令牌。</span>
   <span data-copy="security">机器人通过 HTTPS 与 Google 通信，令牌保存在运营方电脑的系统凭据存储区中。管理面板的访问权限受限。请勿向支持团队发送密码、验证码或登录链接。</span>
   <span data-copy="ai">本地处理与人工智能</span>
-  <span data-copy="processing">用于识别和编辑日程的人工智能在运营方的电脑上运行。模型可能会处理你发送的文本、图片或选定要编辑的记录，包括此前同步的日程信息。机器人不会将这些数据发送给外部人工智能服务或模型提供商，也不会用这些数据训练通用模型。</span>
+  <span data-copy="processing">TG Kalendarik 在运营方的电脑上自行部署并运行人工智能模型。模型会处理你发送的文字、图片、语音消息以及你选择编辑的记录，其中可能包含此前同步的日程信息。涉及 Google 用户数据的人工智能处理仅在本地进行。我们绝不会为推理、训练或任何其他目的向模型提供商传送这些数据。</span>
+  <span data-copy="training">我们不会使用、转让或出售 Google 用户数据来训练或改进基础模型或其他通用人工智能及机器学习模型。这一限制适用于原始数据及其衍生数据，包括汇总和匿名化的数据。</span>
   <span data-copy="use">Google 数据的使用</span>
   <span data-copy="policy">我们仅将通过 Google Workspace API 获取的数据及其衍生数据用于提供日历功能。我们使用和传输这些数据时遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>（Google API 服务用户数据政策），包括其中的有限使用（Limited Use）要求。我们不会出售这些数据，也不会将其用于广告或训练通用模型。</span>
   <span data-copy="retention">数据保留与删除</span>
